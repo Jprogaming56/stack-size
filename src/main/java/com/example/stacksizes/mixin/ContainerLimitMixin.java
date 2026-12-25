@@ -16,6 +16,6 @@ import org.spongepowered.asm.mixin.Mixin;
 public abstract class ContainerLimitMixin implements Container {
     @Override
     public int getMaxStackSize() {
-        return 127;
+        return 999;
     }
 }
