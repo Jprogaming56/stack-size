@@ -10,6 +10,6 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 public abstract class CreativeSlotMixin {
     @ModifyConstant(method = "handleSetCreativeModeSlot", constant = @Constant(intValue = 64))
     private int stacksizes$creativeLimit(int original) {
-        return 127;
+        return 999;
     }
 }
