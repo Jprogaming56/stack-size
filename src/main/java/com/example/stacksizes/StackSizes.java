@@ -32,7 +32,7 @@ public class StackSizes {
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
-        ITEMS = b.comment("One entry per item: \"minecraft:item_id=size\", size from 1 to 64.",
+        ITEMS = b.comment("One entry per item: \"minecraft:item_id=size\", size from 1 to 127.",
                         "Example: \"minecraft:ender_pearl=64\"",
                         "Use the same list on the server and on every client.")
                 .defineListAllowEmpty(List.of("items"), () -> List.of(
@@ -102,7 +102,7 @@ public class StackSizes {
             return;
         }
         ORIGINALS.putIfAbsent(item, field.getInt(item));
-        field.setInt(item, Math.max(1, Math.min(64, size)));
+        field.setInt(item, Math.max(1, Math.min(127, size)));
     }
 
     // A stack shares one durability bar, so move the unused tools out once one is damaged.

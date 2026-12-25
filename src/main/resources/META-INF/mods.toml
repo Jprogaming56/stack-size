@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="stacksizes"
-version="1.0.0"
+version="1.1.0"
 displayName="Stack Sizes"
 description="Configurable stack sizes for vanilla items."
 

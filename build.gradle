@@ -1,16 +1,19 @@
 buildscript {
     repositories {
         maven { url = 'https://maven.minecraftforge.net' }
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
         mavenCentral()
     }
     dependencies {
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
         classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
     }
 }
 apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'java'
+apply plugin: 'org.spongepowered.mixin'
 
-version = '1.0.0'
+version = '1.1.0'
 group = 'com.example.stacksizes'
 archivesBaseName = 'stacksizes-1.19.2'
 
@@ -22,6 +25,15 @@ minecraft {
 
 dependencies {
     minecraft 'net.minecraftforge:forge:1.19.2-43.4.0'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
-jar.finalizedBy 'reobfJar'
+mixin {
+    add sourceSets.main, 'stacksizes.refmap.json'
+    config 'stacksizes.mixins.json'
+}
+
+jar {
+    manifest.attributes('MixinConfigs': 'stacksizes.mixins.json')
+    finalizedBy 'reobfJar'
+}
