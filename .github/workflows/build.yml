@@ -13,6 +13,21 @@ jobs:
         with:
           gradle-version: 7.6.4
       - run: gradle build
+      - name: Inspect jar
+        run: |
+          j=$(ls build/libs/*.jar)
+          unzip -p $j META-INF/MANIFEST.MF
+          unzip -p $j stacksizes.refmap.json
+          javap -p -cp $j com.example.stacksizes.mixin.ContainerLimitMixin
+      - name: Server smoke test
+        run: |
+          mkdir -p run/config
+          echo eula=true > run/eula.txt
+          echo 'items = ["minecraft:gunpowder=127"]' > run/config/stacksizes-common.toml
+          timeout 600 gradle runServer 2>&1 | tee server.log
+          grep SMOKE server.log
+          ! grep -q 'SMOKE FAIL' server.log
+          grep -q 'SMOKE PASS normal item' server.log
       - uses: actions/upload-artifact@v4
         with:
           name: stacksizes-jar
